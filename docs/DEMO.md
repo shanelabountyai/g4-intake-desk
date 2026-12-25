@@ -6,7 +6,7 @@ Checked on 2026-11-24 against `main` @ `ec70d30`. "Verified by" names the test o
 
 ## In a browser (added 2026-12-24)
 
-`site/` holds a clickable recorded replay of the stops below: `python3 -m http.server -d site 8041`, then http://127.0.0.1:8041. Walk-through stops 1–7 there are stops 1–7 here; the approval queue is stop 8 with every item open to approve or reject; the scorecard is stops 9–10. **Not deployed**; no public URL exists yet (D-45). Verified by `tests/test_replay.py` and a headless-browser pass on 2026-12-24 (D-50); not yet clicked through by Shane.
+https://g4-intake-desk.vercel.app is a clickable recorded replay of the stops below (locally: `python3 -m http.server -d site 8041`, then http://127.0.0.1:8041). Walk-through stops 1–7 there are stops 1–7 here; the approval queue is stop 8 with every item open to approve or reject; the scorecard is stops 9–10. **Live at https://g4-intake-desk.vercel.app** since 2026-12-24 (D-51); the page is a recording, the pipeline itself is still not deployed. Verified by `tests/test_replay.py` and a headless-browser pass on 2026-12-24 (D-50); not yet clicked through by Shane.
 
 ## At a glance
 
