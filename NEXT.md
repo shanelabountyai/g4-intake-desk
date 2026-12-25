@@ -1,6 +1,19 @@
 # NEXT
 
-## 2026-12-24 — public web demo page built (branch `demo-site/2026-12-24`, draft PR, unmerged, **not deployed**)
+## 2026-12-24 (later) — web demo live at https://g4-intake-desk.vercel.app
+
+**Done on Shane's go (D-51):** PR #3 merged (`2218033`) · Vercel project `g4-intake-desk` created, Root Directory `site`, production deployment READY from `main` · URL added to README, DEMO.md, `site/README.md`.
+
+**Verified, and how:** Vercel reports the deployment `READY`, target `production`, commit `2218033`; fetched from outside Vercel, the page loads with no login wall and `replay.json` shows `recorded`, 0 live model calls, 40 intakes.
+
+**Not verified:** the live page has not been opened in a real browser by this run (only fetched), so the security headers from `site/vercel.json`, the fonts and the script on the live host are unconfirmed; Safari, Firefox and screen readers untested; no custom domain.
+
+**You:**
+1. Open https://g4-intake-desk.vercel.app and click through the six tabs once, on desktop and phone.
+2. Optional: a custom domain in the Vercel project (for example a `labintelligence.co` subdomain).
+3. Merges to `main` now deploy: treat this repo as production in the nightly merge loop.
+
+## 2026-12-24 — public web demo page built (branch `demo-site/2026-12-24`, PR #3; merged and hosted later the same day, see above)
 
 **What it is:** `site/`, a static, clickable page that plays a recording of the real pipeline: a seven-call walk-through, a call board of all 40 intakes, the owner's approval queue (approve / pick another action / reject / undo), the outbox, a scorecard with a five-stop threshold control, and "How it's built". Synthetic data and **hand-written recorded router responses, not a model** (D-6); the page says so in its banner. Decisions D-45..D-50.
 

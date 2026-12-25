@@ -1,6 +1,10 @@
 # Release notes — G4·C Intake Desk
 
-## Not deployed — public demo page built 2026-12-24
+## Demo page live — 2026-12-24
+
+The recorded-replay page is public at **https://g4-intake-desk.vercel.app** (Vercel project `g4-intake-desk`, Root Directory `site`, production from `main` @ `2218033`, D-51). It is a static recording: the pipeline, its API and any model call remain undeployed. Checked by fetching the page and `replay.json` from outside Vercel; not yet opened in a real browser on the live host.
+
+## Public demo page built 2026-12-24
 
 A static recorded-replay page now exists in `site/` on branch `demo-site/2026-12-24` (draft PR, unmerged). **It is not hosted anywhere**; creating the hosting is the owner's step (D-45).
 

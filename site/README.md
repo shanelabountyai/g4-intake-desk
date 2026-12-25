@@ -1,6 +1,6 @@
 # site/ — the public recorded-replay demo
 
-A static page that plays a recording of the real pipeline. **Not deployed by this repository**; the owner creates the hosting.
+A static page that plays a recording of the real pipeline. **Live at https://g4-intake-desk.vercel.app**: Vercel project `g4-intake-desk`, Root Directory `site`, no framework, no build; every push to `main` redeploys it (D-51).
 
 | File | What |
 |---|---|
@@ -18,11 +18,10 @@ python3 -m http.server -d site 8041  # then open http://127.0.0.1:8041
 
 It needs a web server because the page fetches `replay.json`; opening `index.html` from disk shows a message saying so.
 
-## Host it (owner's step)
+## Hosting settings (as created 2026-12-24, and for any other host)
 
 Any static host works; there is nothing to build.
 
 - **Vercel:** new project from this repository, **Root Directory `site`**, Framework Preset **Other**, no build command, no output directory. `site/vercel.json` adds the headers.
 - **Cloudflare Pages:** build command empty, build output directory `site`. `site/_headers` adds the headers.
 
-After it is live, add the URL to the top of the repository README and to `docs/DEMO.md`.

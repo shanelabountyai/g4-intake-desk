@@ -4,6 +4,8 @@ Build log G4, Agentic AI track, graphic row "Decisions". A missed call or a web 
 
 This is a portfolio sample build on **synthetic data** and **hand-written recorded router responses** (no API key, no live model call, $0; D-6). **The numbers below describe those recorded fixtures, not a model.** Only the code version is built here; the n8n version (G4·B) is the owner's hand build (D-1).
 
+**Live demo (recorded replay): https://g4-intake-desk.vercel.app**
+
 Spec: `docs/prd.md` · decisions: `docs/DECISIONS.md` · backlog: `docs/BACKLOG.md` · eval: `docs/eval-report.md` · state and hand steps: `NEXT.md`.
 
 ## At a glance
@@ -18,7 +20,7 @@ Spec: `docs/prd.md` · decisions: `docs/DECISIONS.md` · backlog: `docs/BACKLOG.
 
 ## Web demo (recorded replay, clickable)
 
-`site/` is a static page that plays a recording of this pipeline in a browser: a seven-call walk-through, all 40 intakes on a call board, the owner's approval queue with working approve and reject, the outbox, and a scorecard whose threshold control switches between five recorded runs. **Not deployed yet** (hosting is the owner's step, `site/README.md`); to open it locally:
+`site/` is a static page that plays a recording of this pipeline in a browser: a seven-call walk-through, all 40 intakes on a call board, the owner's approval queue with working approve and reject, the outbox, and a scorecard whose threshold control switches between five recorded runs. **Live at https://g4-intake-desk.vercel.app** (Vercel, static, deployed from `main`; D-51). To open it locally:
 
 ```bash
 python3 -m http.server -d site 8041     # then http://127.0.0.1:8041
