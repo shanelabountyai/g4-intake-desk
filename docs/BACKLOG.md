@@ -30,3 +30,4 @@ G4·B (n8n) is not in this backlog: the owner builds it by hand (D-1). Each task
 - Owner notification through a real channel (needs explicit go; outbox stays the sink until then).
 - Auth on the FastAPI app before it is ever exposed beyond localhost.
 - GHL tie-in beyond the narrative (D-5).
+- Web demo (`site/`): a headless-browser smoke test in CI; fix the D-39 approve re-book nit so "book" can be offered on every queue item; add the live URL once hosted.
