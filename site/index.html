@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Intake Desk replay</title>
+<meta name="description" content="A recorded replay of a home-services intake desk: a router agent books, follows up or escalates 40 synthetic HVAC intakes, with an emergency guard in code and an approval queue. Synthetic data, recorded router answers, nothing sent.">
+<meta name="claude:search" content="Recorded replay of the G4 Home-Services Intake Desk, a multi-agent portfolio demo. Walk through seven HVAC intakes, open any of 40 on the call board, approve or reject items in the owner queue, read the outbox and move the confidence threshold on the scorecard. Styled like a dispatch work order. Also called the intake router demo or HVAC intake desk.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="mast">
+  <div class="wrap mast-in">
+    <div class="brand">
+      <p class="eyebrow">Recorded replay · Agentic AI track G4</p>
+      <h1>Home-Services Intake Desk</h1>
+      <p class="lede">A missed call or a web form reaches an HVAC shop. A router agent picks a route: book it, follow up, or hand it to a person. Code outside the model decides when the agent does not get the last word.</p>
+    </div>
+    <dl class="truth" aria-label="What this demo is">
+      <div><dt>Data</dt><dd>40 synthetic intakes</dd></div>
+      <div><dt>Router</dt><dd>Hand-written recorded answers, not a model</dd></div>
+      <div><dt>Sent</dt><dd>Nothing. Every message is logged only</dd></div>
+    </dl>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap bar-in">
+    <nav class="tabs" aria-label="Demo sections" id="tabs"></nav>
+    <div class="dial" role="group" aria-labelledby="dial-label">
+      <span id="dial-label" class="dial-label">Confidence threshold</span>
+      <div class="seg" id="thresholds"></div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="view" tabindex="-1">
+  <p class="loading" id="loading">Loading the recorded run…</p>
+  <noscript><p class="loading">This demo is a small script that plays a recorded run. Turn JavaScript on to use it, or read the eval report in the repository.</p></noscript>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>Portfolio build by Shane LaBounty. Source, decisions log and eval report: <a href="https://github.com/shanelabountyai/g4-intake-desk">github.com/shanelabountyai/g4-intake-desk</a>.</p>
+    <p class="fine">Every figure on this page is read from <code>replay.json</code>, which the repository's own pipeline writes and CI regenerates and compares on every push. "Example Comfort HVAC" is not a real company.</p>
+  </div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>

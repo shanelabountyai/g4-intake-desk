@@ -1,5 +1,20 @@
 # Release notes — G4·C Intake Desk
 
+## Not deployed — public demo page built 2026-12-24
+
+A static recorded-replay page now exists in `site/` on branch `demo-site/2026-12-24` (draft PR, unmerged). **It is not hosted anywhere**; creating the hosting is the owner's step (D-45).
+
+| What | Where |
+|---|---|
+| Recording generator, `intake-desk replay` | `src/intake_desk/replay.py`, `site/replay.json` |
+| The page (walk-through, call board, approval queue, outbox, scorecard, how it's built) | `site/index.html`, `site/styles.css`, `site/app.js`, `site/fonts/` |
+| Hosting headers and steps | `site/vercel.json`, `site/_headers`, `site/README.md` |
+| Tests and CI guard | `tests/test_replay.py` (10 tests), "Recorded replay" step in `.github/workflows/ci.yml` |
+
+Gate on the branch, 2026-12-24: `uv sync --frozen` 0 · `ruff check .` 0 · `mypy` 0, 13 source files · `pytest` 0, 145 passed · eval report identical to the committed one · replay byte-identical across two runs. Recorded-fixture results unchanged: 37/40, 35/40, 16/40, 0 of 11 missed, $0.00.
+
+Not verified: no public URL; hosting headers untested on a real host; one browser engine only (headless Chromium); no live model call.
+
 ## Not deployed — portfolio pack 2026-11-24
 
 There is no deployment, hosting, account or live model call behind anything here. This entry records what exists in the repo and the docs pack built around it. All results are on **synthetic intakes and hand-written recorded router responses** (D-6).

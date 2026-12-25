@@ -16,6 +16,16 @@ Spec: `docs/prd.md` · decisions: `docs/DECISIONS.md` · backlog: `docs/BACKLOG.
 
 **GoHighLevel, narrative only (D-5):** the same three routes map onto a GHL home-services setup — missed-call text-back and form triggers in, a pipeline stage per route, an internal notification plus a manual-approval step for escalations. This repo does not call GHL or mimic its API; it shows the decision logic a GHL workflow would sit on.
 
+## Web demo (recorded replay, clickable)
+
+`site/` is a static page that plays a recording of this pipeline in a browser: a seven-call walk-through, all 40 intakes on a call board, the owner's approval queue with working approve and reject, the outbox, and a scorecard whose threshold control switches between five recorded runs. **Not deployed yet** (hosting is the owner's step, `site/README.md`); to open it locally:
+
+```bash
+python3 -m http.server -d site 8041     # then http://127.0.0.1:8041
+```
+
+Everything on the page is read from `site/replay.json`, which `uv run intake-desk replay` writes by running the real desk; the page itself computes no route and no result, and CI fails if the committed file differs from a fresh run (D-46). It carries no phone number, email or name and makes no request to any other site (D-49).
+
 ## Demo (one command)
 
 ```bash
@@ -51,6 +61,8 @@ POST /webhooks/form | /webhooks/missed-call        (or: intake-desk route --case
 | `src/intake_desk/templates.py` | Fixed follow-up, confirmation and owner-alert templates. |
 | `src/intake_desk/app.py` | FastAPI webhooks, queue approve/reject, outbox, bookings, health. |
 | `src/intake_desk/report.py`, `cli.py` | `intake-desk eval` → accuracy, escalation rate, missed emergencies, confusion, threshold sweep. |
+| `src/intake_desk/replay.py` | `intake-desk replay` → `site/replay.json`: the full run at five thresholds and every owner decision, recorded from the real code. |
+| `site/` | The public demo page (static player for the recording) and its hosting headers. |
 | `fixtures/` | 40 labeled synthetic intakes, hand-written recorded router responses, and the generator script. |
 | `contacts/`, `brand/`, `rubrics/`, `config/` | The three G0 seeds and the synthetic business profile (hours, on-call, slots). |
 | `schemas/router_v1.json` | The published router contract (equals the model; test). |
@@ -94,6 +106,7 @@ uv run intake-desk eval                                  # all 40 → docs/eval-
 uv run intake-desk eval --threshold 0.8 --report out/r08.md
 uv run intake-desk route --case i29                      # one fixture intake
 uv run intake-desk queue list --status pending --run-id manual
+uv run intake-desk replay                                # regenerate site/replay.json for the web demo
 uv run intake-desk serve                                 # http://127.0.0.1:8040/docs (recorded router, localhost only)
 ```
 

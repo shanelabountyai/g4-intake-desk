@@ -1,5 +1,21 @@
 # NEXT
 
+## 2026-12-24 — public web demo page built (branch `demo-site/2026-12-24`, draft PR, unmerged, **not deployed**)
+
+**What it is:** `site/`, a static, clickable page that plays a recording of the real pipeline: a seven-call walk-through, a call board of all 40 intakes, the owner's approval queue (approve / pick another action / reject / undo), the outbox, a scorecard with a five-stop threshold control, and "How it's built". Synthetic data and **hand-written recorded router responses, not a model** (D-6); the page says so in its banner. Decisions D-45..D-50.
+
+**Done:** `src/intake_desk/replay.py` + `intake-desk replay` → `site/replay.json` (deterministic, committed) · `site/index.html`, `styles.css`, `app.js`, self-hosted fonts · `site/vercel.json` and `site/_headers` (security headers) · `tests/test_replay.py` (10 tests) · CI step that regenerates the replay and compares · README, DEMO.md, RELEASE_NOTES, DECISIONS.
+
+**Verified, and how** (2026-12-24, branch head): `uv sync --frozen` exit 0 · `ruff check .` All checks passed! · `mypy` no issues in 13 source files · `pytest` 145 passed · eval exit 0 and `diff -u docs/eval-report.md` identical (no number moved) · `intake-desk replay` twice, byte-identical · `intake-desk demo` exit 0 · page driven in headless Chromium at 1280 px and 400 px, light and dark: six views, no console error, no horizontal scroll, requests to its own origin only; walk-through to stop 7, board filters, three queue decisions, undo/reset, threshold 0.90 and back. CI on the PR: see the PR.
+
+**Not verified:** not deployed, so no public URL has been opened by anyone; the `vercel.json` / `_headers` files have not met a real host; not checked in Safari or Firefox, or with a screen reader; the browser check is by hand, not in CI; still no live model call (every number is the recorded fixtures).
+
+**You:**
+1. Look at it: `uv sync --frozen && python3 -m http.server -d site 8041`, open http://127.0.0.1:8041.
+2. Review and merge the draft PR (this run never merges).
+3. Create the hosting (`site/README.md`): Vercel project with Root Directory `site`, preset Other, no build command; or Cloudflare Pages with output directory `site`. Hosting from `main` makes this a production repo for the nightly merge loop.
+4. Add the live URL to the top of README.md and docs/DEMO.md.
+
 ## 2026-11-24 — pre-live portfolio pack, docs only (branch `portfolio-pack/2026-11-24`, draft PR, unmerged)
 
 **Not deployed.** Nothing here is live; all numbers are on synthetic intakes and hand-written recorded router responses (D-6).
