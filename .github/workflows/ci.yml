@@ -30,5 +30,10 @@ jobs:
           uv run intake-desk eval --run-id eval --out "$RUNNER_TEMP/out" --report "$RUNNER_TEMP/eval-report.md"
           # The committed report must match a fresh run, so a moved number shows up as a CI failure (D-31).
           diff -u docs/eval-report.md "$RUNNER_TEMP/eval-report.md"
+      - name: Recorded replay for the public demo page
+        run: |
+          # site/replay.json must match a fresh run of the real pipeline, so the page can never drift from the code (D-46).
+          uv run intake-desk replay --out "$RUNNER_TEMP/replay.json"
+          cmp site/replay.json "$RUNNER_TEMP/replay.json"
       - name: Demo (one command)
         run: uv run intake-desk demo

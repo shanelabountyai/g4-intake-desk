@@ -5,6 +5,7 @@
     intake-desk route --case i24           one fixture intake through the desk
     intake-desk queue list|approve|reject  the escalation queue of a run's desk store
     intake-desk serve                      the FastAPI webhooks on localhost (recorded router)
+    intake-desk replay                     regenerate site/replay.json, the recorded replay the public demo page plays
 
 Every run is on the recorded router unless --live is given, which needs ANTHROPIC_API_KEY (D-6).
 Nothing is ever sent: outbound goes to the desk store's outbox and out/<run>/outbox.jsonl.
@@ -24,7 +25,7 @@ from typing import Any
 
 import anyio
 
-from intake_desk import fixtures
+from intake_desk import fixtures, replay
 from intake_desk.desk import Desk, DeskConfig
 from intake_desk.layer import Layer, LayerDegraded
 from intake_desk.models import REPO_DIR, Outcome
@@ -177,6 +178,14 @@ def _queue(args: argparse.Namespace) -> int:
         _close(desk)
 
 
+async def _replay(args: argparse.Namespace) -> int:
+    path = await replay.write(Path(args.out))
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    print(json.dumps({"written": str(path), "intakes": len(doc["intakes"]), "thresholds": doc["meta"]["thresholds"],
+                      "router": doc["meta"]["router"], "live_model_calls": doc["meta"]["live_model_calls"]}, indent=2))
+    return 0
+
+
 def _serve(args: argparse.Namespace) -> int:  # pragma: no cover - manual use
     import uvicorn
 
@@ -223,6 +232,9 @@ def build_parser() -> argparse.ArgumentParser:
     q.add_argument("--as", dest="as_action", choices=["book", "follow_up", "owner_handled"], default=None)
     q.add_argument("--note", default=None)
 
+    rp = sub.add_parser("replay", help="regenerate the recorded replay for the public demo page")
+    rp.add_argument("--out", default=str(replay.REPLAY_FILE), help="where to write the replay (default site/replay.json)")
+
     s = sub.add_parser("serve", help="FastAPI webhooks on 127.0.0.1")
     common(s, "api")
     s.add_argument("--port", type=int, default=8040)
@@ -248,6 +260,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return int(anyio.run(_route, args))
         if args.cmd == "queue":
             return _queue(args)
+        if args.cmd == "replay":
+            return int(anyio.run(_replay, args))
         return _serve(args)
     except LiveCallRefused as e:
         print(f"refused: {e}", file=sys.stderr)
